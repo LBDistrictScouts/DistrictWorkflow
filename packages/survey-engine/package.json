@@ -37,7 +37,7 @@
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
-    "package": "tsc -p tsconfig.json && yarn pack --out package.tgz",
+    "package": "tsc -p tsconfig.json && yarn pack --out package.tgz && rm -rf package && tar -xzf package.tgz",
     "typecheck": "tsc -p tsconfig.check.json",
     "schemas": "tsx scripts/generate-schemas.ts",
     "test": "node --import tsx --test tests/*.test.ts",

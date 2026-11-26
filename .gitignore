@@ -213,3 +213,6 @@ dist
 .DS_Store
 .bin/
 .data/
+
+# The survey engine, unpacked for district-survey's file: dependency
+packages/survey-engine/package/
