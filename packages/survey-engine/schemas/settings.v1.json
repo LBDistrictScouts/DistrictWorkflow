@@ -1,0 +1,279 @@
+{
+  "$id": "https://github.com/LBDistrictScouts/DistrictWorkflow/packages/survey-engine/schemas/settings.v1.json",
+  "title": "Survey settings",
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "surveyId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+    },
+    "opensAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "closesAt": {
+      "type": "string",
+      "format": "date-time",
+      "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z|([+-](?:[01]\\d|2[0-3]):[0-5]\\d)))$"
+    },
+    "organisationName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "siteUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "resultsUrl": {
+      "type": "string",
+      "format": "uri"
+    },
+    "helpContact": {
+      "type": "object",
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+        },
+        "phone": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "text"
+      ],
+      "additionalProperties": false
+    },
+    "privacyContact": {
+      "type": "string",
+      "format": "email",
+      "pattern": "^(?:[A-Za-z0-9_'+\\-]+\\.)*[A-Za-z0-9_'+\\-]*[A-Za-z0-9_+-]@(?:[A-Za-z0-9][A-Za-z0-9\\-]*\\.)+[A-Za-z]{2,}$"
+    },
+    "reviewerTag": {
+      "default": "survey-reviewer",
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9:-]{0,63}$"
+    },
+    "visibleQuestions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      }
+    },
+    "breakdowns": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9][a-z0-9-]{0,63}$"
+      }
+    },
+    "logos": {
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "string",
+          "minLength": 1
+        },
+        "dark": {
+          "type": "string",
+          "minLength": 1
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "light",
+        "dark",
+        "alt"
+      ],
+      "additionalProperties": false
+    },
+    "theme": {
+      "default": {
+        "light": {
+          "background": "#f5f8f8",
+          "surface": "#ffffff",
+          "text": "#172329",
+          "muted": "#66747b",
+          "primary": "#7413dc",
+          "onPrimary": "#ffffff",
+          "accent": "#088486",
+          "link": "#7413dc",
+          "focus": "#7413dc",
+          "helpBackground": "#ffe627",
+          "helpText": "#000000"
+        },
+        "dark": {
+          "background": "#10191c",
+          "surface": "#162226",
+          "text": "#f4f8f8",
+          "muted": "#aab9bc",
+          "primary": "#7413dc",
+          "onPrimary": "#ffffff",
+          "accent": "#088486",
+          "link": "#b78cf2",
+          "focus": "#b78cf2",
+          "helpBackground": "#ffe627",
+          "helpText": "#000000"
+        }
+      },
+      "type": "object",
+      "properties": {
+        "light": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "onPrimary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "focus": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "helpBackground": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "helpText": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "required": [
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "primary",
+            "onPrimary",
+            "accent",
+            "link",
+            "focus",
+            "helpBackground",
+            "helpText"
+          ],
+          "additionalProperties": false
+        },
+        "dark": {
+          "type": "object",
+          "properties": {
+            "background": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "surface": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "text": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "muted": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "primary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "onPrimary": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "accent": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "link": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "focus": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "helpBackground": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            },
+            "helpText": {
+              "type": "string",
+              "pattern": "^#[0-9a-f]{6}$"
+            }
+          },
+          "required": [
+            "background",
+            "surface",
+            "text",
+            "muted",
+            "primary",
+            "onPrimary",
+            "accent",
+            "link",
+            "focus",
+            "helpBackground",
+            "helpText"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "light",
+        "dark"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "surveyId",
+    "opensAt",
+    "closesAt",
+    "organisationName",
+    "siteUrl",
+    "resultsUrl",
+    "helpContact",
+    "privacyContact",
+    "logos"
+  ],
+  "additionalProperties": false
+}

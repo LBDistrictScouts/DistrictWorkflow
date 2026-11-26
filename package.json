@@ -10,10 +10,10 @@
     "packages/*"
   ],
   "scripts": {
-    "build:packages": "yarn workspace @district/contracts build && yarn workspace @district/domain build && yarn workspace @district/application build && yarn workspace @district/persistence build && yarn workspace @district/integrations build",
+    "build:packages": "yarn workspace @lbdistrictscouts/survey-engine build && yarn workspace @district/contracts build && yarn workspace @district/domain build && yarn workspace @district/application build && yarn workspace @district/persistence build && yarn workspace @district/integrations build",
     "build": "yarn build:packages && yarn workspace @district/worker build && yarn workspace @district/web build",
     "typecheck": "yarn build:packages && yarn workspaces foreach -A --exclude district-workflow run typecheck",
-    "test": "yarn build:packages && yarn workspace @district/persistence test && yarn workspace @district/worker test",
+    "test": "yarn build:packages && yarn workspace @lbdistrictscouts/survey-engine test && yarn workspace @district/persistence test && yarn workspace @district/worker test",
     "lint": "yarn workspace @district/web lint",
     "dev:web": "yarn build:packages && yarn workspace @district/web dev",
     "dev:worker": "yarn build:packages && yarn workspace @district/worker dev",

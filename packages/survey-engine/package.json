@@ -1,0 +1,57 @@
+{
+  "name": "@lbdistrictscouts/survey-engine",
+  "version": "1.0.0",
+  "description": "Survey definitions, question routing, path enumeration and validation for the district survey",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LBDistrictScouts/DistrictWorkflow.git",
+    "directory": "packages/survey-engine"
+  },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
+  "files": [
+    "dist",
+    "schemas"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./compiler": {
+      "types": "./dist/compiler.d.ts",
+      "default": "./dist/compiler.js"
+    },
+    "./validator": {
+      "types": "./dist/validator.d.ts",
+      "default": "./dist/validator.js"
+    },
+    "./types": {
+      "types": "./dist/types.d.ts",
+      "default": "./dist/types.js"
+    },
+    "./schemas/*": "./schemas/*"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.check.json",
+    "schemas": "tsx scripts/generate-schemas.ts",
+    "test": "node --import tsx --test tests/*.test.ts",
+    "test:coverage": "rm -rf coverage/build && tsc -p tsconfig.test.json && cp -R tests/fixtures coverage/build/tests/ && cp -R schemas coverage/build/ && node --test --experimental-test-coverage --test-coverage-include='coverage/build/src/**' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 'coverage/build/tests/*.test.js'",
+    "test:mutation": "stryker run"
+  },
+  "dependencies": {
+    "yaml": "2.9.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@types/node": "~24.19.1",
+    "fast-check": "4.10.3",
+    "tsx": "~4.23.15",
+    "typescript": "~5.9.3"
+  }
+}
